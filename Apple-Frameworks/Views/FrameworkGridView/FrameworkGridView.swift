@@ -35,7 +35,7 @@ struct FrameworkGridView: View {
              FrameworkDetailView(framework: viewModel.selectedFramework ?? MockData.sampleFramework, isShowingDetailView: $viewModel.isShowingDetailView)
              } */
             .navigationDestination(for: Framework.self) { framework in
-                FrameworkDetailView(framework: framework)
+                FrameworkDetailView(viewModel: FrameworkDetailViewModel(framework: framework, isShowingDetailView: .constant(true)))
             }
             
         }

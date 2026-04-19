@@ -9,35 +9,41 @@ import SwiftUI
 
 struct FrameworkDetailView: View {
     
-    var framework: Framework
-    //@Binding var isShowingDetailView: Bool
-    @State private var isShowingSafariView = false
+//    var framework: Framework
+//    //@Binding var isShowingDetailView: Bool
+//    @State private var isShowingSafariView = false
+    @ObservedObject var viewModel: FrameworkDetailViewModel
     
     var body: some View {
         
         VStack {
             
-            //XDismissButton(isShowingDetailView: $isShowingDetailView)
+            XDismissButton(isShowingDetailView: $viewModel.isShowingDetailView.wrappedValue)
             //Spacer()
-            FrameworkTitleView(framework: framework)
-            Text(framework.description)
+            FrameworkTitleView(framework: viewModel.framework)
+            Text(viewModel.framework.description)
                 .font(.body)
                 .padding()
             Spacer()
-            Button {
-                isShowingSafariView = true
-            } label: {
+            
+            Link(destination: URL(string: viewModel.framework.urlString) ?? URL(string: "https://www.youtube.com")!) {
                 AFButtonView(title: "Learn More")
             }
+            
+//            Button {
+//                viewModel.isShowingSafariView = true
+//            } label: {
+//                AFButtonView(title: "Learn More")
+//            }
                 
         }
-        .fullScreenCover(isPresented: $isShowingSafariView) {
-            SafariView(url: URL(string: framework.urlString) ?? URL(string: "https://www.youtube.com")!)
-        }
+//        .fullScreenCover(isPresented: $viewModel.isShowingSafariView) {
+//            SafariView(url: URL(string: viewModel.framework.urlString) ?? URL(string: "https://www.youtube.com")!)
+//        }
     }
 }
 
 #Preview {
-    FrameworkDetailView(framework: MockData.sampleFramework)
+    FrameworkDetailView(viewModel: FrameworkDetailViewModel(framework: MockData.sampleFramework, isShowingDetailView: .constant(true)))
         .preferredColorScheme(.dark)
 }
